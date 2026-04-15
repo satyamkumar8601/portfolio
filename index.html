@@ -460,7 +460,7 @@
         <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
         <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-        <li class="nav-item"><div class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-moon"></i> <span class="d-none d-sm-inline">Theme</span></div></li>
+        <li class="nav-item"><div class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-sun"></i> <span class="d-none d-sm-inline">Theme</span></div></li>
       </ul>
     </div>
   </div>
@@ -603,15 +603,43 @@
 </main>
 
 <script>
+  // ========== DARK MODE INITIALIZATION (starts in DARK mode) ==========
+  // Ensure body gets dark class and toggle icon reflects correct state on load
+  (function initDarkMode() {
+    // Add dark class to body if not already present
+    if (!document.body.classList.contains('dark')) {
+      document.body.classList.add('dark');
+    }
+    // Update toggle button icon: dark mode active -> show sun icon
+    const toggleIcon = document.querySelector('#darkModeToggle i');
+    if (toggleIcon) {
+      // Remove any existing moon/sun classes and add sun for dark mode
+      toggleIcon.classList.remove('fa-moon', 'fa-sun');
+      toggleIcon.classList.add('fa-sun');
+    }
+  })();
+
+  // Dark mode toggle functionality (light/dark switch)
   const toggleDark = document.getElementById('darkModeToggle');
   toggleDark.addEventListener('click', () => {
     document.body.classList.toggle('dark');
     const icon = toggleDark.querySelector('i');
-    if(document.body.classList.contains('dark')) { icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); }
-    else { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); }
+    if(document.body.classList.contains('dark')) {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    } else {
+      icon.classList.remove('fa-sun');
+      icon.classList.add('fa-moon');
+    }
   });
+  
+  // Resume download
   document.getElementById('resumeDownloadBtn')?.addEventListener('click', () => { window.open("https://drive.google.com/uc?export=download&id=1vDB4IV3wmzWTMkGz9Fi67n54rSfYvzzX", '_blank'); });
+  
+  // Project preview (placeholder)
   window.showPreview = (projectName) => alert(`✨ "${projectName}" live demo is under active deployment.\n🔗 Check GitHub repo for source code.`);
+  
+  // WhatsApp contact form handler
   const contactForm = document.getElementById('contactForm'), feedbackDiv = document.getElementById('formFeedback');
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -622,6 +650,8 @@
     feedbackDiv.innerHTML = `<span class="text-success"><i class="fab fa-whatsapp"></i> Redirecting to WhatsApp... Please send the message.</span>`;
     contactForm.reset(); setTimeout(() => feedbackDiv.innerHTML = '', 5000);
   });
+  
+  // Typing effect for roles
   const roles = ["Full Stack Developer", "Problem Solver", "Tech Enthusiast"];
   let roleIndex = 0, charIndex = 0, isDeleting = false;
   const typedElement = document.getElementById("typed-role");
@@ -634,6 +664,8 @@
     setTimeout(typeEffect, isDeleting ? 60 : 100);
   }
   typeEffect();
+  
+  // Smooth scroll for anchor links (offset for fixed navbar)
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const targetId = this.getAttribute('href');
